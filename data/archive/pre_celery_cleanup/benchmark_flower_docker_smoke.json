@@ -1,0 +1,95 @@
+{
+  "waktu": "2026-12-16T12:33:27.516958+00:00",
+  "experiment": "E5_flower",
+  "mode": "replay",
+  "db_backend": "postgresql",
+  "jobs_per_scenario": 4,
+  "demo_delay_s": 0,
+  "capture_hold_s": 0.0,
+  "timing": "publish pertama sampai seluruh result diterima; startup worker dan capture_hold dikecualikan",
+  "scenarios": [
+    {
+      "run_id": "E5_w2_2c08dfb85dbc",
+      "workers": 2,
+      "worker_names": [
+        "bench-E5_w2_2c08dfb85dbc-1@local",
+        "bench-E5_w2_2c08dfb85dbc-2@local"
+      ],
+      "jobs_done": 4,
+      "rows_verified": 2920,
+      "makespan_s": 0.3172,
+      "jobs_per_s": 12.6116,
+      "jobs_per_worker": {
+        "bench-E5_w2_2c08dfb85dbc-2@local": 2,
+        "bench-E5_w2_2c08dfb85dbc-1@local": 2
+      },
+      "tasks": [
+        {
+          "run_id": "E5_w2_2c08dfb85dbc",
+          "job_id": 0,
+          "iso": "IDN",
+          "worker": "bench-E5_w2_2c08dfb85dbc-2@local",
+          "task_id": "2e487707-fd23-49fd-a4ef-c5dba9008dba",
+          "rows_out": 730,
+          "started": 1797424409.6427443,
+          "finished": 1797424409.7963338,
+          "etl_s": 0.1535782814025879,
+          "demo_delay_s": 0,
+          "mode": "replay",
+          "source_file": "diseasesh_IDN_history730_20261216_064552.json",
+          "source_sha256": "eb4047957695f814537b8de7d790171b684b7db5354636ef1f7b1904b61fa0a3",
+          "redelivered": false
+        },
+        {
+          "run_id": "E5_w2_2c08dfb85dbc",
+          "job_id": 1,
+          "iso": "IDN",
+          "worker": "bench-E5_w2_2c08dfb85dbc-1@local",
+          "task_id": "2b3dd1e1-ac43-49be-8d91-49bf408f650c",
+          "rows_out": 730,
+          "started": 1797424409.6445343,
+          "finished": 1797424409.796992,
+          "etl_s": 0.15244579315185547,
+          "demo_delay_s": 0,
+          "mode": "replay",
+          "source_file": "diseasesh_IDN_history730_20261216_064552.json",
+          "source_sha256": "eb4047957695f814537b8de7d790171b684b7db5354636ef1f7b1904b61fa0a3",
+          "redelivered": false
+        },
+        {
+          "run_id": "E5_w2_2c08dfb85dbc",
+          "job_id": 2,
+          "iso": "IDN",
+          "worker": "bench-E5_w2_2c08dfb85dbc-2@local",
+          "task_id": "efd542ac-4a7f-4081-be02-3ac4cce88b4e",
+          "rows_out": 730,
+          "started": 1797424409.8020334,
+          "finished": 1797424409.9238615,
+          "etl_s": 0.12181735038757324,
+          "demo_delay_s": 0,
+          "mode": "replay",
+          "source_file": "diseasesh_IDN_history730_20261216_064552.json",
+          "source_sha256": "eb4047957695f814537b8de7d790171b684b7db5354636ef1f7b1904b61fa0a3",
+          "redelivered": false
+        },
+        {
+          "run_id": "E5_w2_2c08dfb85dbc",
+          "job_id": 3,
+          "iso": "IDN",
+          "worker": "bench-E5_w2_2c08dfb85dbc-1@local",
+          "task_id": "9210db36-8ed7-4034-a5ba-88c2d8cb5851",
+          "rows_out": 730,
+          "started": 1797424409.8013048,
+          "finished": 1797424409.9233,
+          "etl_s": 0.12198543548583984,
+          "demo_delay_s": 0,
+          "mode": "replay",
+          "source_file": "diseasesh_IDN_history730_20261216_064552.json",
+          "source_sha256": "eb4047957695f814537b8de7d790171b684b7db5354636ef1f7b1904b61fa0a3",
+          "redelivered": false
+        }
+      ],
+      "speedup": null
+    }
+  ]
+}

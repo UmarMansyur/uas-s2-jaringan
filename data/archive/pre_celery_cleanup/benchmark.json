@@ -1,0 +1,118 @@
+{
+  "waktu": "2026-12-16T06:52:53.118273+00:00",
+  "db_backend": "postgresql",
+  "E1_broker": {
+    "memory": {
+      "n_msg": 2000,
+      "consumed": 2000,
+      "publish_msg_per_s": 47516.9,
+      "consume_msg_per_s": 410790.1,
+      "latency_ms_p50": 0.01,
+      "latency_ms_p95": 0.011
+    },
+    "rabbitmq": {
+      "n_msg": 2000,
+      "consumed": 2000,
+      "publish_msg_per_s": 15700.6,
+      "consume_msg_per_s": 10868.0,
+      "latency_ms_p50": 0.859,
+      "latency_ms_p95": 0.936
+    }
+  },
+  "E2_scaling": [
+    {
+      "workers": 1,
+      "jobs_done": 24,
+      "makespan_s": 26.18,
+      "jobs_per_s": 0.92,
+      "job_s_median": 0.917,
+      "jobs_per_worker": {
+        "w1": 24
+      },
+      "speedup": 1.0,
+      "efisiensi_pct": 100.0
+    }
+  ],
+  "E3_resilience": {
+    "jobs_published": 12,
+    "queue_depth_tanpa_worker": 12,
+    "queue_depth_setelah_2s": 12,
+    "worker_dibunuh": "w1",
+    "jobs_selesai_unik": 12,
+    "jobs_dikirim_ulang": 1,
+    "jobs_hilang": 0,
+    "selesai_per_worker": {
+      "w2": 11,
+      "w1": 1
+    }
+  },
+  "E4_pipeline": {
+    "batch_id": "20261216_064552",
+    "langkah": [
+      {
+        "stage": "extract",
+        "source": "diseasesh",
+        "duration_s": 2.886
+      },
+      {
+        "stage": "extract",
+        "source": "owid",
+        "duration_s": 13.527
+      },
+      {
+        "stage": "extract",
+        "source": "scrape",
+        "duration_s": 8.496
+      },
+      {
+        "stage": "load",
+        "source": "berita_nlp",
+        "duration_s": 0.036
+      },
+      {
+        "stage": "load",
+        "source": "covid_unified",
+        "duration_s": 0.976
+      },
+      {
+        "stage": "load",
+        "source": "diseasesh_idn",
+        "duration_s": 0.891
+      },
+      {
+        "stage": "load",
+        "source": "owid_idn",
+        "duration_s": 0.817
+      },
+      {
+        "stage": "load",
+        "source": "worldometers_snapshot",
+        "duration_s": 0.16
+      },
+      {
+        "stage": "transform",
+        "source": "diseasesh",
+        "duration_s": 0.657
+      },
+      {
+        "stage": "transform",
+        "source": "owid",
+        "duration_s": 0.245
+      },
+      {
+        "stage": "transform",
+        "source": "scrape",
+        "duration_s": 0.257
+      },
+      {
+        "stage": "transform",
+        "source": "unified",
+        "duration_s": 0.515
+      }
+    ],
+    "jumlah_job": 12,
+    "wall_clock_s": 15.38,
+    "jumlah_durasi_job_s": 29.46,
+    "rasio_overlap": 1.92
+  }
+}

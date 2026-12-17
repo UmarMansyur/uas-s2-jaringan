@@ -1,0 +1,63 @@
+{
+  "waktu": "2026-12-16T12:31:28.615240+00:00",
+  "experiment": "E5_flower",
+  "mode": "live",
+  "db_backend": "postgresql",
+  "jobs_per_scenario": 2,
+  "demo_delay_s": 0,
+  "capture_hold_s": 0.0,
+  "timing": "publish pertama sampai seluruh result diterima; startup worker dan capture_hold dikecualikan",
+  "scenarios": [
+    {
+      "run_id": "E5_w2_fb0954f6d68d",
+      "workers": 2,
+      "worker_names": [
+        "bench-E5_w2_fb0954f6d68d-1@local",
+        "bench-E5_w2_fb0954f6d68d-2@local"
+      ],
+      "jobs_done": 2,
+      "rows_verified": 1460,
+      "makespan_s": 1.8886,
+      "jobs_per_s": 1.059,
+      "jobs_per_worker": {
+        "bench-E5_w2_fb0954f6d68d-1@local": 1,
+        "bench-E5_w2_fb0954f6d68d-2@local": 1
+      },
+      "tasks": [
+        {
+          "run_id": "E5_w2_fb0954f6d68d",
+          "job_id": 0,
+          "iso": "IDN",
+          "worker": "bench-E5_w2_fb0954f6d68d-1@local",
+          "task_id": "9c05a804-ef8c-4e19-8222-a35018ef51a1",
+          "rows_out": 730,
+          "started": 1797424290.787092,
+          "finished": 1797424292.634332,
+          "etl_s": 1.8472340106964111,
+          "demo_delay_s": 0,
+          "mode": "live",
+          "source_file": null,
+          "source_sha256": null,
+          "redelivered": false
+        },
+        {
+          "run_id": "E5_w2_fb0954f6d68d",
+          "job_id": 1,
+          "iso": "MYS",
+          "worker": "bench-E5_w2_fb0954f6d68d-2@local",
+          "task_id": "bb47c89a-7ba3-48cc-99f9-a93e08b54302",
+          "rows_out": 730,
+          "started": 1797424290.788403,
+          "finished": 1797424292.039404,
+          "etl_s": 1.2509949207305908,
+          "demo_delay_s": 0,
+          "mode": "live",
+          "source_file": null,
+          "source_sha256": null,
+          "redelivered": false
+        }
+      ],
+      "speedup": null
+    }
+  ]
+}

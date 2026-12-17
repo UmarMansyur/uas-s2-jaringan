@@ -1,0 +1,1 @@
+"""Pengukuran kinerja worker Celery."""

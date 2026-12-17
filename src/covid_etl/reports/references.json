@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "text": "Dong, E., Du, H., & Gardner, L. (2020). An interactive web-based dashboard to track COVID-19 in real time. The Lancet Infectious Diseases, 20(5), 533–534.",
+    "url": "https://doi.org/10.1016/S1473-3099(20)30120-1"
+  },
+  {
+    "id": 2,
+    "text": "Hasell, J., Mathieu, E., Beltekian, D., et al. (2020). A cross-country database of COVID-19 testing. Scientific Data, 7, 345.",
+    "url": "https://doi.org/10.1038/s41597-020-00688-8"
+  },
+  {
+    "id": 3,
+    "text": "Mathieu, E., Ritchie, H., Ortiz-Ospina, E., et al. (2021). A global database of COVID-19 vaccinations. Nature Human Behaviour, 5, 947–953.",
+    "url": "https://doi.org/10.1038/s41562-021-01122-8"
+  },
+  {
+    "id": 4,
+    "text": "McKinney, W. (2010). Data structures for statistical computing in Python. Proceedings of the 9th Python in Science Conference, 56–61.",
+    "url": "https://doi.org/10.25080/Majora-92bf1922-00a"
+  },
+  {
+    "id": 5,
+    "text": "Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12(85), 2825–2830.",
+    "url": "https://jmlr.org/papers/v12/pedregosa11a.html"
+  },
+  {
+    "id": 6,
+    "text": "Our World in Data. (n.d.). COVID-19 data [Data repository].",
+    "url": "https://github.com/owid/covid-19-data"
+  },
+  {
+    "id": 7,
+    "text": "disease.sh. (n.d.). Open Disease Data API [Source code repository].",
+    "url": "https://github.com/disease-sh/API"
+  },
+  {
+    "id": 8,
+    "text": "Our World in Data. (n.d.). Future updates of our data on COVID-19.",
+    "url": "https://ourworldindata.org/future-updates-data-covid"
+  },
+  {
+    "id": 9,
+    "text": "RabbitMQ. (n.d.). RabbitMQ tutorial: Topics (Python).",
+    "url": "https://www.rabbitmq.com/tutorials/tutorial-five-python"
+  },
+  {
+    "id": 10,
+    "text": "RabbitMQ. (n.d.). Consumer acknowledgements and publisher confirms.",
+    "url": "https://www.rabbitmq.com/docs/confirms"
+  },
+  {
+    "id": 11,
+    "text": "RabbitMQ. (n.d.). Consumer prefetch.",
+    "url": "https://www.rabbitmq.com/docs/consumer-prefetch"
+  },
+  {
+    "id": 12,
+    "text": "RabbitMQ. (n.d.). Reliability guide.",
+    "url": "https://www.rabbitmq.com/docs/reliability"
+  },
+  {
+    "id": 13,
+    "text": "Celery project. (n.d.). Routing tasks.",
+    "url": "https://docs.celeryq.dev/en/stable/userguide/routing.html"
+  },
+  {
+    "id": 14,
+    "text": "Celery project. (n.d.). Monitoring and management guide.",
+    "url": "https://docs.celeryq.dev/en/stable/userguide/monitoring.html"
+  },
+  {
+    "id": 15,
+    "text": "Celery project. (n.d.). Tasks.",
+    "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
+  },
+  {
+    "id": 16,
+    "text": "Movsisyan, M., & Flower contributors. (n.d.). Flower documentation.",
+    "url": "https://flower.readthedocs.io/en/latest/"
+  },
+  {
+    "id": 17,
+    "text": "Flower contributors. (n.d.). Configuration.",
+    "url": "https://flower.readthedocs.io/en/latest/config.html"
+  },
+  {
+    "id": 18,
+    "text": "Python Software Foundation. (n.d.). time — Time access and conversions.",
+    "url": "https://docs.python.org/3/library/time.html"
+  },
+  {
+    "id": 19,
+    "text": "PostgreSQL Global Development Group. (n.d.). PostgreSQL 16 documentation.",
+    "url": "https://www.postgresql.org/docs/16/"
+  },
+  {
+    "id": 20,
+    "text": "SQLAlchemy authors. (n.d.). SQLAlchemy 2.0 documentation.",
+    "url": "https://docs.sqlalchemy.org/en/20/"
+  },
+  {
+    "id": 21,
+    "text": "pandas development team. (n.d.). pandas documentation.",
+    "url": "https://pandas.pydata.org/docs/"
+  },
+  {
+    "id": 22,
+    "text": "Requests contributors. (n.d.). Requests: HTTP for humans.",
+    "url": "https://requests.readthedocs.io/en/latest/"
+  },
+  {
+    "id": 23,
+    "text": "Richardson, L. (n.d.). Beautiful Soup documentation.",
+    "url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+  },
+  {
+    "id": 24,
+    "text": "Docker Inc. (n.d.). Docker Compose.",
+    "url": "https://docs.docker.com/compose/"
+  },
+  {
+    "id": 25,
+    "text": "Scikit-learn developers. (n.d.). Feature extraction.",
+    "url": "https://scikit-learn.org/stable/modules/feature_extraction.html"
+  }
+]

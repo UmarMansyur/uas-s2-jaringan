@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "writing-for-agents": {
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

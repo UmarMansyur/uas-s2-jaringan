@@ -1,0 +1,106 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: uas-covid-rabbit
+    ports:
+      # port host bisa diganti bila 5672 sudah dipakai RabbitMQ lokal: RABBIT_HOST_PORT=5673
+      - "${RABBIT_HOST_PORT:-5672}:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:16
+    container_name: uas-covid-db
+    ports:
+      # port host bisa diganti bila 5432 sudah dipakai Postgres lokal: PG_HOST_PORT=5433
+      - "${PG_HOST_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: covid
+      POSTGRES_PASSWORD: covid
+      POSTGRES_DB: coviddb
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U covid"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Worker Celery menjalankan seluruh tahap ETL dan mengirim event ke Flower.
+  # Skala horizontal (competing consumers): docker compose up -d --scale worker=3
+  worker:
+    build: .
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment: &etl_env
+      RABBIT_HOST: rabbitmq
+      POSTGRES_URL: postgresql+psycopg2://covid:covid@postgres:5432/coviddb
+      EXTRACT_MODE: ${EXTRACT_MODE:-live}
+    command: python -m celery -A covid_etl.celery_app:app worker --concurrency=1 -E --hostname=etl@%h -Q etl.control,etl.extract,etl.transform,etl.load,etl.finalize --loglevel=INFO
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Scheduler menerbitkan workflow Celery setiap lima menit.
+  scheduler:
+    build: .
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment: *etl_env
+    command: python -m covid_etl.scheduler --interval 300 --cycles 1000
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Flower menerima event dari worker ETL dan benchmark.
+  flower:
+    build: .
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment: *etl_env
+    command: python -m celery -A covid_etl.celery_app:app flower --address=0.0.0.0 --port=5555 --persistent=True --db=/app/flower-state/flower.db --state_save_interval=5000
+    ports:
+      - "127.0.0.1:5555:5555"
+    volumes:
+      - flower_state:/app/flower-state
+    restart: unless-stopped
+
+  # Runner memulai 1/2/4 worker terpisah; scheduler tidak diperlukan.
+  benchmark:
+    build: .
+    profiles: [benchmark]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      flower:
+        condition: service_started
+    environment: *etl_env
+    command: python -m covid_etl.benchmarks.runner --mode replay --workers 1 2 4 --jobs 24 --capture-hold 30
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  rabbit_data:
+  pg_data:
+  flower_state:

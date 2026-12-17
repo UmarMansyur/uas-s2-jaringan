@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "covid-etl"
+version = "1.0.0"
+description = "Pipeline ETL COVID-19 dengan Celery, RabbitMQ, dan Flower"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+covid-scheduler = "covid_etl.scheduler:main"
+covid-benchmark = "covid_etl.benchmarks.runner:main"
+covid-reports = "covid_etl.reports.word:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["covid_etl*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+"covid_etl.reports" = ["references.json"]
